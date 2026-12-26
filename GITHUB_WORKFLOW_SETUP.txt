@@ -1,0 +1,20 @@
+GITHUB ACTIONS SETUP
+
+1. Upload/push the project files to your GitHub repository. Do NOT upload .env.
+2. Open the repository: Settings -> Secrets and variables -> Actions -> New repository secret.
+3. Add these secrets using the values from your own local .env file:
+   - DISCORD_TOKEN
+   - MONGO_URI
+   - GROQ_API_KEY
+   - PREFIX
+   - BOT_OWNERS (only if your code uses this setting)
+4. Open the Actions tab and enable workflows if GitHub asks.
+5. Select "Run Discord Bot" -> Run workflow to start it manually.
+
+The workflow also starts on a 6-hour UTC schedule. Each run is capped at 5 hours
+50 minutes to stay below the standard GitHub-hosted job timeout. There can be
+roughly 10 minutes of downtime between scheduled runs, and GitHub may delay
+scheduled workflows. This is not guaranteed 24/7 hosting.
+
+If the bot stops unexpectedly before the timeout, use Actions -> Run workflow
+to start it again. Scheduled runs only occur from the repository's default branch.
